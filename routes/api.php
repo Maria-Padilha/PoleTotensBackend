@@ -86,6 +86,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/uploads', [UploadController::class, 'store']);
 
     Route::get('/karaoke-songs', [KaraokeSongController::class, 'index']);
+    Route::post('/karaoke-songs/import', [KaraokeSongController::class, 'import']);
     Route::post('/karaoke-songs', [KaraokeSongController::class, 'store']);
     Route::put('/karaoke-songs/{karaokeSong}', [KaraokeSongController::class, 'update']);
     Route::delete('/karaoke-songs/{karaokeSong}', [KaraokeSongController::class, 'destroy']);

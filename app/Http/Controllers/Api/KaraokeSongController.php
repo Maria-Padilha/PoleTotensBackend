@@ -49,6 +49,13 @@ class KaraokeSongController extends Controller
         return $data;
     }
 
+    public function import(Request $request)
+    {
+        [$found, $created] = KaraokeSong::importFromInstances($request->user());
+
+        return response()->json(['found' => $found, 'created' => $created]);
+    }
+
     // Remove só da biblioteca. O arquivo de áudio fica no R2 porque eventos já criados
     // podem estar usando o mesmo link.
     public function destroy(Request $request, KaraokeSong $karaokeSong)
