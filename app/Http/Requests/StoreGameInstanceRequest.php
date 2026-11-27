@@ -76,6 +76,7 @@ class StoreGameInstanceRequest extends FormRequest
             'config.songs.*.id' => ['nullable', 'string'],
             'config.songs.*.title' => ['required', 'string', 'max:255'],
             'config.songs.*.artist' => ['nullable', 'string', 'max:255'],
+            'config.songs.*.genre' => ['nullable', 'string', 'max:50'],
             'config.songs.*.audio_url' => ['required', 'string', 'max:2048'],
             'config.songs.*.lyrics' => ['nullable', 'string', 'max:50000'],
             'config.songs.*.color' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'],

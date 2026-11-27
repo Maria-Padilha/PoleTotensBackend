@@ -11,6 +11,7 @@ class KaraokeSong extends Model
         'user_id',
         'title',
         'artist',
+        'genre',
         'audio_url',
         'lyrics',
         'offset',
@@ -36,6 +37,7 @@ class KaraokeSong extends Model
                 [
                     'title' => $song['title'],
                     'artist' => $song['artist'] ?? null,
+                    'genre' => $song['genre'] ?? null,
                     'lyrics' => $song['lyrics'] ?? null,
                     'offset' => $song['offset'] ?? 0,
                     'color' => $song['color'] ?? null,
@@ -83,6 +85,7 @@ class KaraokeSong extends Model
                 [
                     'title' => $song['title'],
                     'artist' => $song['artist'] ?? null,
+                    'genre' => $song['genre'] ?? null,
                     'lyrics' => $song['lyrics'] ?? null,
                     'offset' => $song['offset'] ?? 0,
                     'color' => $song['color'] ?? null,
