@@ -32,6 +32,7 @@ class KaraokeController extends Controller
                 'song_id' => $play->metadata['song_id'] ?? null,
                 'score' => $play->score,
                 'recording_url' => $play->recording_url,
+                'recording_offset_ms' => $play->metadata['recording_offset_ms'] ?? null,
                 'played_at' => $play->played_at,
             ]);
 
