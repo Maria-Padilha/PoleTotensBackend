@@ -22,6 +22,7 @@ class GameSeeder extends Seeder
             ['name' => 'Karaokê', 'slug' => 'karaoke', 'description' => 'Cante com a letra sincronizada, ganhe nota pela voz e dispute o ranking — com replay da apresentação.'],
             ['name' => 'Pare no Alvo', 'slug' => 'pare-no-alvo', 'description' => 'Uma barra vai e volta: toque para parar dentro da zona verde. A cada acerto a zona diminui e a barra acelera.'],
             ['name' => 'Acerte o Tempo', 'slug' => 'acerte-o-tempo', 'description' => 'Um tempo é sorteado e o cronômetro roda: pare exatamente nele. Ranking dos que chegaram mais perto.'],
+            ['name' => 'Corta Frutas', 'slug' => 'corta-frutas', 'description' => 'Frutas voam pela tela: deslize o dedo para cortá-las, faça combos e fuja das bombas. Ranking por pontos.'],
             ['name' => 'Sorteio de Prêmios', 'slug' => 'sorteio-de-premios', 'description' => 'Sorteio de prêmios entre os participantes cadastrados.'],
         ];
 
