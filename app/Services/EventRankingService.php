@@ -24,6 +24,18 @@ class EventRankingService
         return GameInstance::where('event_totem_id', $eventTotem->id)->pluck('id');
     }
 
+    // Uma linha por pessoa (a primeira da lista já ordenada = a melhor, a mais recente se empatar),
+    // guardando em 'plays' quantas vezes ela realmente jogou.
+    private static function bestPerPlayer(Collection $sorted): Collection
+    {
+        $counts = $sorted->countBy(fn ($row) => self::normalize($row['name']));
+
+        return $sorted
+            ->unique(fn ($row) => self::normalize($row['name']))
+            ->map(fn ($row) => $row + ['plays' => $counts[self::normalize($row['name'])]])
+            ->values();
+    }
+
     private static function normalize(string $name): string
     {
         return mb_strtolower(trim($name));
@@ -74,7 +86,7 @@ class EventRankingService
             ->toArray();
     }
 
-    // "Acerte o Tempo": tentativas dos mais perto do alvo pros mais longe (empate: quem fez primeiro).
+    // "Acerte o Tempo": a melhor tentativa de cada pessoa, dos mais perto do alvo pros mais longe.
     public static function timingPerformances(int $instanceId, ?int $limit = null): array
     {
         $rows = GamePlay::where('game_instance_id', $instanceId)
@@ -90,13 +102,15 @@ class EventRankingService
                 'score' => (int) $play->score,
                 'played_at' => $play->played_at,
             ])
-            ->sort(fn ($a, $b) => [$a['diff'], $a['played_at']] <=> [$b['diff'], $b['played_at']])
+            // empate: o mais recente fica na frente (e é o que sobrevive ao unique abaixo)
+            ->sort(fn ($a, $b) => [$a['diff'], $b['played_at']] <=> [$b['diff'], $a['played_at']])
             ->values();
+        $rows = self::bestPerPlayer($rows);
 
         return ($limit ? $rows->take($limit) : $rows)->toArray();
     }
 
-    // "Pare no Alvo": tentativas pelos níveis passados (empate: maior pontuação, depois quem fez primeiro).
+    // "Pare no Alvo": a melhor tentativa de cada pessoa, pelos níveis passados (empate: maior pontuação, depois a mais recente).
     public static function targetPerformances(int $instanceId, ?int $limit = null): array
     {
         $rows = GamePlay::where('game_instance_id', $instanceId)
@@ -111,8 +125,10 @@ class EventRankingService
                 'score' => (int) $play->score,
                 'played_at' => $play->played_at,
             ])
-            ->sort(fn ($a, $b) => [$b['cleared'], $b['score'], $a['played_at']] <=> [$a['cleared'], $a['score'], $b['played_at']])
+            // empate: o mais recente fica na frente (e é o que sobrevive ao unique abaixo)
+            ->sort(fn ($a, $b) => [$b['cleared'], $b['score'], $b['played_at']] <=> [$a['cleared'], $a['score'], $a['played_at']])
             ->values();
+        $rows = self::bestPerPlayer($rows);
 
         return ($limit ? $rows->take($limit) : $rows)->toArray();
     }
