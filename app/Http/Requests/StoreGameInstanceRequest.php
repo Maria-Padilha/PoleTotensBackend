@@ -89,6 +89,8 @@ class StoreGameInstanceRequest extends FormRequest
             'config.mimica' => ['nullable', 'array'],
             'config.mimica.turn_seconds' => ['nullable', 'integer', Rule::in([30, 45, 60, 90, 120])],
             'config.mimica.words' => ['nullable', 'array', 'max:300'],
+            'config.mimica.avatars' => ['nullable', 'array', 'max:12'],
+            'config.mimica.avatars.*' => ['nullable', 'string', 'max:2048'],
             'config.mimica.words.*' => ['nullable', 'string', 'max:120'],
             'config.fruit' => ['nullable', 'array'],
             'config.fruit.duration' => ['nullable', 'integer', Rule::in([30, 45, 60, 90])],
