@@ -106,6 +106,7 @@ class GamePlayController extends Controller
             $rows = match (true) {
                 isset($play->metadata['diff']) => EventRankingService::timingPerformances($instance->id),
                 isset($play->metadata['cleared']) => EventRankingService::targetPerformances($instance->id),
+                isset($play->metadata['wave']) => EventRankingService::ceiaPerformances($instance->id),
                 default => null,
             };
             if ($rows !== null) {

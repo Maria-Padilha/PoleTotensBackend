@@ -25,6 +25,7 @@ class GameSeeder extends Seeder
             ['name' => 'Corta Frutas', 'slug' => 'corta-frutas', 'description' => 'Frutas voam pela tela: deslize o dedo para cortá-las, faça combos e fuja das bombas. Ranking por pontos.'],
             ['name' => 'Mímica', 'slug' => 'mimica', 'description' => 'Jogo de tabuleiro em equipes: o mímico vê a palavra em segredo, os colegas adivinham, e quem acerta joga o dado e avança numa trilha de 20 casas.'],
             ['name' => 'Impostor', 'slug' => 'impostor', 'description' => 'Todos recebem em segredo a mesma palavra, menos o impostor, que só ganha uma dica. A turma dá dicas, discute pessoalmente e acusa quem acha que é o impostor. Tripulantes x impostores em várias rodadas.'],
+            ['name' => 'Ceia Sob Ataque', 'slug' => 'ceia-sob-ataque', 'description' => 'Um biscoito de gengibre defende a mesa da ceia: 10 ondas, chefes e loja de melhorias. Jogado com controle de PS4.'],
             ['name' => 'Sorteio de Prêmios', 'slug' => 'sorteio-de-premios', 'description' => 'Sorteio de prêmios entre os participantes cadastrados.'],
         ];
 

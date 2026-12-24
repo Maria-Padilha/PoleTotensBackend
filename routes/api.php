@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CeiaController;
 use App\Http\Controllers\Api\ContactRequestController;
 use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\EventTotemController;
@@ -37,6 +38,7 @@ Route::get('/play/{token}/timing-ranking', [TimingController::class, 'ranking'])
 Route::get('/play/{token}/target-ranking', [TargetController::class, 'ranking']);
 Route::post('/play/{token}/mimica-rounds', [MimicaController::class, 'store'])->middleware('throttle:60,1');
 Route::get('/mimica/{code}', [MimicaController::class, 'show'])->middleware('throttle:60,1');
+Route::get('/play/{token}/ceia-ranking', [CeiaController::class, 'ranking']);
 Route::post('/play/{token}/plays/{gamePlay}/recording', [KaraokeController::class, 'uploadRecording']);
 Route::get('/recap/{token}', [RecapController::class, 'showPublic']);
 

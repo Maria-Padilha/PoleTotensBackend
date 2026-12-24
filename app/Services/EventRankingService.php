@@ -133,6 +133,35 @@ class EventRankingService
         return ($limit ? $rows->take($limit) : $rows)->toArray();
     }
 
+    // "Ceia Sob Ataque": a melhor partida de cada pessoa — onda alcançada (vencer vale mais que cair
+    // na última onda), depois inimigos derrotados e, no empate, a mais recente.
+    public static function ceiaPerformances(int $instanceId, ?int $limit = null): array
+    {
+        $rows = self::ceiaBestRuns(GamePlay::where('game_instance_id', $instanceId)->get());
+
+        return $limit ? array_slice($rows, 0, $limit) : $rows;
+    }
+
+    // A mesma regra pra uma lista de jogadas já carregada (usada também no recap do evento).
+    public static function ceiaBestRuns(Collection $plays): array
+    {
+        $rows = $plays
+            ->filter(fn (GamePlay $play) => filled($play->player_name) && isset($play->metadata['wave']))
+            ->map(fn (GamePlay $play) => [
+                'id' => $play->id,
+                'name' => $play->player_name,
+                'wave' => (int) $play->metadata['wave'],
+                'kills' => (int) ($play->metadata['kills'] ?? 0),
+                'won' => (bool) ($play->metadata['won'] ?? false),
+                'score' => (int) $play->score,
+                'played_at' => $play->played_at,
+            ])
+            ->sort(fn ($a, $b) => [$b['wave'], $b['won'], $b['kills'], $b['played_at']] <=> [$a['wave'], $a['won'], $a['kills'], $a['played_at']])
+            ->values();
+
+        return self::bestPerPlayer($rows)->toArray();
+    }
+
     public static function positionOf(array $ranking, string $playerName): ?int
     {
         $target = self::normalize($playerName);

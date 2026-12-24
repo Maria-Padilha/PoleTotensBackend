@@ -7,6 +7,7 @@ use App\Models\Event;
 use App\Models\GameInstance;
 use App\Models\GamePlay;
 use App\Models\Recap;
+use App\Services\EventRankingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -142,6 +143,11 @@ class RecapController extends Controller
             ->reject(fn (GamePlay $play) => in_array($play->gameInstance?->userGame?->game?->slug, ['karaoke', 'acerte-o-tempo', 'pare-no-alvo'], true))
             ->groupBy(fn (GamePlay $play) => $play->gameInstance?->userGame?->game?->name ?? 'Jogo')
             ->map(function (Collection $group, string $gameName) use ($normalize) {
+                // Ceia: mesma ordem do ranking do jogo (melhor partida de cada pessoa), sem somar
+                if ($group->first()->gameInstance?->userGame?->game?->slug === 'ceia-sob-ataque') {
+                    return ['jogo' => $gameName, 'ranking' => $this->ceiaTop($group, $gameName)];
+                }
+
                 $ranking = $group
                     ->groupBy(fn (GamePlay $play) => $normalize($play->player_name))
                     ->map(fn (Collection $g) => [
@@ -204,6 +210,18 @@ class RecapController extends Controller
                 ? "Foram {$totalPlays} jogadas de {$totalPlayers} jogadores durante o evento."
                 : 'Ainda não há jogadas registradas neste evento.',
         ];
+    }
+
+    private function ceiaTop(Collection $plays, string $gameName): array
+    {
+        return collect(EventRankingService::ceiaBestRuns($plays))
+            ->take(5)
+            ->map(fn ($row) => [
+                'name' => $row['name'],
+                'detail' => $gameName,
+                'value' => $row['won'] ? 'Venceu!' : 'Onda '.$row['wave'],
+            ])
+            ->toArray();
     }
 
     // Destaques do "Pare no Alvo": quem foi mais longe numa tentativa só (sem somar), precisão média

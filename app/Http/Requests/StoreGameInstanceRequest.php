@@ -83,6 +83,8 @@ class StoreGameInstanceRequest extends FormRequest
             'config.songs.*.lyrics' => ['nullable', 'string', 'max:50000'],
             'config.songs.*.color' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'config.songs.*.offset' => ['nullable', 'numeric', 'between:-10,10'],
+            'config.ceia' => ['nullable', 'array'],
+            'config.ceia.wave_seconds' => ['nullable', 'integer', Rule::in([20, 30, 45])],
             'config.zone' => ['nullable', 'array'],
             'config.zone.lives' => ['nullable', 'integer', 'between:1,5'],
             'config.zone.speed' => ['nullable', 'numeric', 'between:0.5,2'],

@@ -118,6 +118,7 @@ class PublicTotemController extends Controller
                     'karaoke' => 'karaoke',
                     'acerte-o-tempo' => 'timing',
                     'pare-no-alvo' => 'target',
+                    'ceia-sob-ataque' => 'ceia',
                     default => 'score',
                 };
 
@@ -125,6 +126,7 @@ class PublicTotemController extends Controller
                     'karaoke' => EventRankingService::karaokePerformances($instance->id),
                     'timing' => $this->timingRows($instance->id),
                     'target' => $this->targetRows($instance->id),
+                    'ceia' => $this->ceiaRows($instance->id),
                     default => EventRankingService::rankingForInstance($instance->id),
                 };
 
@@ -159,6 +161,18 @@ class PublicTotemController extends Controller
             'song' => 'precisão '.$row['precision'].'%',
             'display' => $row['cleared'].' '.($row['cleared'] === 1 ? 'nível' : 'níveis'),
         ], EventRankingService::targetPerformances($instanceId));
+    }
+
+    private function ceiaRows(int $instanceId): array
+    {
+        return array_map(fn ($row) => [
+            'name' => $row['name'],
+            'plays' => $row['plays'],
+            // a posição só empata quando onda, vitória e abates são iguais
+            'score' => $row['wave'] * 100000 + ($row['won'] ? 50000 : 0) + $row['kills'],
+            'song' => $row['kills'].' inimigos',
+            'display' => $row['won'] ? 'Venceu!' : 'Onda '.$row['wave'],
+        ], EventRankingService::ceiaPerformances($instanceId));
     }
 
     private function timingRows(int $instanceId): array
