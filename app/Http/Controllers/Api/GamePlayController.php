@@ -99,8 +99,24 @@ class GamePlayController extends Controller
             }
         }
 
+        // Jogos rápidos (tempo/alvo) guardam só a melhor tentativa de cada pessoa no ranking: avisa
+        // quando essa jogada ficou abaixo do que a pessoa já tinha.
+        $keptBest = false;
+        if ($play->score !== null) {
+            $rows = match (true) {
+                isset($play->metadata['diff']) => EventRankingService::timingPerformances($instance->id),
+                isset($play->metadata['cleared']) => EventRankingService::targetPerformances($instance->id),
+                default => null,
+            };
+            if ($rows !== null) {
+                $mine = collect($rows)->first(fn ($row) => mb_strtolower(trim($row['name'])) === mb_strtolower(trim($play->player_name)));
+                $keptBest = $mine !== null && $mine['id'] !== $play->id;
+            }
+        }
+
         return response()->json([
             'id' => $play->id,
+            'kept_best' => $keptBest,
             'ranking_position' => $position,
             'recording_token' => $recordingToken,
             'ranking' => array_slice($ranking, 0, 10),

@@ -27,6 +27,8 @@ class StoreGameInstanceRequest extends FormRequest
             'config' => ['nullable', 'array'],
             'config.theme' => ['nullable', 'string', 'max:50'],
             'config.primary_color' => ['nullable', 'string', 'max:20'],
+            'config.icon_color' => ['nullable', 'string', 'max:20'],
+            'config.festive_theme' => ['nullable', 'string', Rule::in(['natal', 'ano-novo', 'pascoa', 'carnaval'])],
             'config.background_url' => ['nullable', 'string', 'max:2048'],
             'config.logo_url' => ['nullable', 'string', 'max:2048'],
             'config.icon' => ['nullable', 'string', Rule::in(self::ICON_KEYS)],

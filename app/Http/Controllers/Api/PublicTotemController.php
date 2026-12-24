@@ -155,8 +155,6 @@ class PublicTotemController extends Controller
         return array_map(fn ($row) => [
             'name' => $row['name'],
             'plays' => $row['plays'],
-            'latest' => $row['latest'],
-            'best' => $row['best'],
             'score' => $row['cleared'],
             'song' => 'precisão '.$row['precision'].'%',
             'display' => $row['cleared'].' '.($row['cleared'] === 1 ? 'nível' : 'níveis'),
@@ -170,8 +168,6 @@ class PublicTotemController extends Controller
         return array_map(fn ($row) => [
             'name' => $row['name'],
             'plays' => $row['plays'],
-            'latest' => $row['latest'],
-            'best' => $row['best'],
             'score' => $row['score'],
             'song' => $fmt($row['target']).' → '.$fmt($row['stopped']).' s',
             'display' => '± '.$fmt($row['diff']).' s',
