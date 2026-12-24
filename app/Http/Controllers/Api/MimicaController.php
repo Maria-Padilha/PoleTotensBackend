@@ -18,7 +18,7 @@ class MimicaController extends Controller
     {
         GameInstance::where('public_token', $token)->firstOrFail();
 
-        $data = $request->validate(['word' => ['required', 'string', 'max:120']]);
+        $data = $request->validate(['word' => ['required', 'string', 'max:200']]);
 
         $code = Str::lower(Str::random(8));
         Cache::put("mimica:$code", $data['word'], now()->addMinutes(self::TTL_MINUTES));
