@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\GamePlayController;
 use App\Http\Controllers\Api\KaraokeController;
 use App\Http\Controllers\Api\KaraokeSongController;
 use App\Http\Controllers\Api\LeadController;
+use App\Http\Controllers\Api\MimicaController;
 use App\Http\Controllers\Api\PreviewController;
 use App\Http\Controllers\Api\PublicPlayController;
 use App\Http\Controllers\Api\PublicTotemController;
@@ -34,6 +35,8 @@ Route::post('/play/{token}/plays', [GamePlayController::class, 'store']);
 Route::get('/play/{token}/karaoke-ranking', [KaraokeController::class, 'ranking']);
 Route::get('/play/{token}/timing-ranking', [TimingController::class, 'ranking']);
 Route::get('/play/{token}/target-ranking', [TargetController::class, 'ranking']);
+Route::post('/play/{token}/mimica-rounds', [MimicaController::class, 'store'])->middleware('throttle:60,1');
+Route::get('/mimica/{code}', [MimicaController::class, 'show'])->middleware('throttle:60,1');
 Route::post('/play/{token}/plays/{gamePlay}/recording', [KaraokeController::class, 'uploadRecording']);
 Route::get('/recap/{token}', [RecapController::class, 'showPublic']);
 
